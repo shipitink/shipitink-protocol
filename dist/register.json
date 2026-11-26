@@ -1,0 +1,16 @@
+{
+  "ca":     { "state": "absent", "value": null },
+  "x":      { "state": "stated", "url": "https://x.com/shipitink" },
+  "github": { "state": "absent", "url": null },
+  "chain":  { "state": "stated", "name": "Solana", "cluster": "mainnet", "rpc": "https://solana-rpc.publicnode.com" },
+  "domain": { "state": "stated", "value": "shipit.ink" },
+  "market": {
+    "state": "stated",
+    "boosts": "https://api.dexscreener.com/token-boosts/top/v1",
+    "tokens": "https://api.dexscreener.com/tokens/v1/solana/",
+    "own": "https://api.dexscreener.com/latest/dex/tokens/",
+    "pump": "https://frontend-api.pump.fun/coins/",
+    "pollMs": 60000,
+    "top": 10
+  }
+}

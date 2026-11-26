@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipIt — merged code, shared upside</title>
+<meta name="description" content="ShipIt puts open-source projects on Solana and routes upside to the builders whose work lands.">
+<meta name="theme-color" content="/*THEME*/">
+<meta property="og:title" content="ShipIt">
+<meta property="og:description" content="Merged code, shared upside. Live on Solana.">
+<meta property="og:image" content="brand/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="brand/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="brand/logo-512.png">
+<script type="application/json" id="register">/*REGISTER*/</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<div class="ca-bar" id="ca-bar" data-state="absent">
+  <div class="in">
+    <span class="ca-tag" id="ca-tag">CA</span>
+    <button type="button" class="ca-btn" id="ca-btn" disabled aria-live="polite">
+      <span class="ca-text" id="ca-text">· · · · · · · · · ·</span>
+      <svg class="ca-ico" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="ShipIt home">
+    <img src="brand/logo-64.png" width="32" height="32" alt="ShipIt robot mark">
+    <span>shipit</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#board">board</a>
+    <a href="#anatomy">anatomy</a>
+    <a href="#network">network</a>
+    <a href="#flow">flow</a>
+  </nav>
+  <div class="social">
+    <a class="soc" id="soc-x" aria-label="ShipIt on X" data-record="x">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+    </a>
+    <a class="soc" id="soc-gh" aria-label="GitHub" data-record="github">
+      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero2">
+    <div class="hero-copy">
+      <h1 data-reveal>Code that lands should pay. <span class="hl">Push it. Get paid.</span></h1>
+      <p class="lede" data-reveal>ShipIt lists an open-source project on Solana under a token of its own. Builders whose changes are accepted share the upside, with more than applause in return.</p>
+      <form class="filter-box" id="filter-form" data-reveal autocomplete="off">
+        <label class="sr" for="filter">Filter the live board</label>
+        <input id="filter" type="search" placeholder="filter the board" spellcheck="false" autocapitalize="off">
+        <button class="btn" type="reset" id="filter-reset">reset</button>
+      </form>
+      <p class="small muted" data-reveal>Every number below streams in live. Nothing on this page is advice.</p>
+    </div>
+    <div class="hero-art" id="hero-art" aria-hidden="true">
+      <div class="mesh"></div>
+      <canvas class="floor" id="floor" data-depth="0.25"></canvas>
+      <div class="halo" data-depth="0.6"></div>
+      <img class="bot" src="brand/logo-512.png" width="512" height="512" alt="" data-depth="1" fetchpriority="high">
+      <span class="chip c1" data-depth="1.7"><img src="brand/logo-64.png" width="32" height="32" alt=""></span>
+      <span class="chip c2" data-depth="0.9"><img src="brand/logo-64.png" width="32" height="32" alt=""></span>
+      <span class="chip c3" data-depth="1.3"><img src="brand/logo-64.png" width="32" height="32" alt=""></span>
+    </div>
+  </section>
+
+  <div class="stats" data-reveal>
+    <div class="spot"><b data-stat="count">—</b><span>assets on the board</span></div>
+    <div class="spot"><b data-stat="volume">—</b><span>24h volume tracked</span></div>
+    <div class="spot"><b data-stat="move">—</b><span>strongest 24h move</span></div>
+    <div class="spot"><b data-stat="depth">—</b><span>deepest pool</span></div>
+  </div>
+</main>
+
+<div class="ticker" id="ticker" aria-label="Live market ticker">
+  <div class="ticker-track" id="ticker-track">
+    <span class="tk skel-line"></span><span class="tk skel-line"></span><span class="tk skel-line"></span><span class="tk skel-line"></span><span class="tk skel-line"></span><span class="tk skel-line"></span>
+  </div>
+</div>
+
+<main class="rest">
+  <h2 class="sec" id="board" data-reveal>live board</h2>
+  <div class="boardwrap" data-reveal>
+    <div class="board" id="board-table" role="table" aria-label="Live Solana board">
+      <div class="brow head" role="row">
+        <span role="columnheader">#</span><span role="columnheader">token</span><span role="columnheader" class="r">price</span><span role="columnheader" class="r">24h</span><span role="columnheader" class="r">volume</span><span role="columnheader" class="r">liquidity</span>
+      </div>
+      <div id="own-slot"></div>
+      <div id="rows"></div>
+    </div>
+    <p class="board-err" id="board-err" role="status" hidden></p>
+  </div>
+
+  <h2 class="sec" data-reveal>top movers</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2 class="sec" id="anatomy" data-reveal>anatomy of a project coin</h2>
+  <div class="example spot" data-reveal>
+    <div class="ex-repo">
+      <img src="brand/logo-64.png" width="44" height="44" alt="">
+      <div>
+        <span class="mono ex-name">your-org/your-project</span>
+        <div class="muted small">illustration only · no listing</div>
+      </div>
+      <a class="btn" href="#flow">see the flow</a>
+    </div>
+    <div class="ex-flow">
+      <div class="ex-row"><span class="tag acc">TBD</span><div><b>maintainer lane</b> <span class="muted small">whoever stewards the project gets priority</span></div></div>
+      <div class="ex-row"><span class="tag cream">TBD</span><div><b>builder pool</b> <span class="muted small">accepted changes earn a share, weighted by review score</span></div></div>
+      <div class="ex-row"><span class="tag dim">TBD</span><div><b>ShipIt</b> <span class="muted small">infrastructure, tooling and the lights staying on</span></div></div>
+    </div>
+  </div>
+
+  <h2 class="sec" id="network" data-reveal>network</h2>
+  <div class="agent" data-reveal>
+    <div class="agent-head">
+      <img src="brand/logo-64.png" width="40" height="40" alt="">
+      <div>
+        <div class="agent-title">market feed <span class="pill-live" id="pill" data-state="syncing"><i class="dot"></i><em id="pill-text">syncing</em></span></div>
+        <p class="muted">The board reads boosted Solana pairs straight from DexScreener, keeps the last good snapshot when a refresh fails, and goes quiet while this tab is hidden.</p>
+      </div>
+    </div>
+    <div class="agent-grid">
+      <div>
+        <div class="agent-k">sources</div>
+        <div class="agent-row"><span class="mono">dexscreener</span><span class="muted">boosted pairs, top ten by boost weight</span></div>
+        <div class="agent-row"><span class="mono">launchpad</span><span class="muted">own-token logo and name, fetched side by side</span></div>
+        <div class="agent-row"><span class="mono">solana rpc</span><span class="muted" id="rpc-host">—</span></div>
+      </div>
+      <div>
+        <div class="agent-k">contract</div>
+        <div class="agent-row"><span class="mono" id="net-ca-state">awaiting</span><span class="muted" id="net-ca-note">no address announced yet</span></div>
+        <div class="agent-row"><span class="mono">chain</span><span class="muted" id="net-chain">Solana mainnet</span></div>
+        <div class="agent-row"><span class="mono">ledger</span><span class="muted" id="net-onchain">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec" data-reveal>three levers</h2>
+  <div class="steps">
+    <div class="step spot" data-reveal><i>aim</i><h3>each project carries a brief</h3><p>Stewards set the target, the tone and the off-limits list. Holders can push back through a vote.</p></div>
+    <div class="step spot" data-reveal><i>queue</i><h3>holders rank the backlog</h3><p>A modest holding unlocks a vote and a larger one unlocks proposals. The best-ranked asks carry bounties.</p></div>
+    <div class="step spot" data-reveal><i>gate</i><h3>every change gets scored</h3><p>A reviewer pass measures each submission relative to the brief and shows its reasoning. Stewards keep the merge button.</p></div>
+  </div>
+  <p data-reveal><a class="btn ghost" href="#flow">follow the flow</a></p>
+
+  <h2 class="sec" id="flow" data-reveal>the flow</h2>
+  <div class="steps">
+    <div class="step spot" data-reveal><i>01</i><h3>project in, coin out</h3><p>A project maps to exactly one token on Solana. No clones, no scattered liquidity: whichever listing lands earliest stands.</p></div>
+    <div class="step spot" data-reveal><i>02</i><h3>rules are set early</h3><p>Reward routing is fixed at go-live, so the terms builders accept stay the terms they live under.</p></div>
+    <div class="step spot" data-reveal><i>03</i><h3>accepted work earns</h3><p>Whoever writes an accepted change draws a payout, claimed with their own developer identity.</p></div>
+  </div>
+</main>
+
+<footer class="bottom">
+  <div class="in">
+    <span>ShipIt. Rewards that follow the commit.</span>
+    <a id="foot-x" data-record="x" aria-label="X"><span class="mono" id="foot-x-handle">—</span></a>
+    <span class="addr" id="foot-ca">CA · pending</span>
+  </div>
+</footer>
+
+<noscript><p style="padding:16px">ShipIt needs JavaScript to stream the live board.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

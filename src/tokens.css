@@ -1,0 +1,46 @@
+/*
+ * tokens.css — the ONLY file in the project that holds colour literals.
+ * Every value below was sampled from real pixels of the supplied assets
+ * (scripts: node-side pixel histogram over RGBA, quantised mode per bucket).
+ *
+ * PROVENANCE
+ *  --color-bg        #000000  mode of reference/SAMPUL SHIP IT JPG   (91.5% of pixels, cover background)
+ *  --color-ink       #010201  mode of reference/SHIP IT1..6          (57% of pixels, dark ground)
+ *  --color-accent    #e0fc45  mode of the lime highlight bar in reference/SAMPUL SHIP IT JPG (g>240,r>200,b<110)
+ *  --color-cream     #f3f0e7  mode of the cream tagline text in reference/SAMPUL SHIP IT JPG
+ *  --color-logo      #fcfcfc  dominant opaque colour of brand/LOGO SHIP IT PNG...png (11.5% of pixels)
+ *  --color-panel     #0a1601  second mode in reference/SHIP IT1..6   (6.0%, grid glow floor)
+ *  --color-line      #142802  third mode in reference/SHIP IT1..6    (3.1%)
+ *  --color-line-hi   #1a3601  fourth mode in reference/SHIP IT1..6   (2.2%)
+ *  --color-muted     #b8b8b8  anti-alias ramp of brand/LOGO SHIP IT PNG.png
+ *  --color-faint     #575757  anti-alias ramp of brand/LOGO SHIP IT PNG.png
+ *
+ * Logo asset facts: PNG 2000x2000, IHDR colourtype 6 (RGBA), 8-bit, non-interlaced.
+ * Alpha histogram (32-wide bins, low to high): 3530807,1932,1936,938,1644,1836,1795,459112.
+ * 3,426,752 pixels are transparent with RGB 0,0,0 -> every resize in the build is premultiplied.
+ */
+:root{
+  --color-bg:#000000;
+  --color-ink:#010201;
+  --color-accent:#e0fc45;
+  --color-cream:#f3f0e7;
+  --color-logo:#fcfcfc;
+  --color-panel:#0a1601;
+  --color-line:#142802;
+  --color-line-hi:#1a3601;
+  --color-muted:#b8b8b8;
+  --color-faint:#575757;
+
+  /* derived, no new literals */
+  --accent-a08:color-mix(in srgb,var(--color-accent) 8%,transparent);
+  --accent-a14:color-mix(in srgb,var(--color-accent) 14%,transparent);
+  --accent-a35:color-mix(in srgb,var(--color-accent) 35%,transparent);
+  --accent-a60:color-mix(in srgb,var(--color-accent) 60%,transparent);
+
+  /* geometry measured from the reference site */
+  --r-xs:7px; --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:20px; --r-pill:99px;
+  --wrap:1120px; --gutter:16px;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
